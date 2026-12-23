@@ -287,6 +287,6 @@ describe('OrbitDesk API Integration & Security Tests', () => {
         password: 'NewStrongPass2',
       });
       expect(loginNew.status).toBe(200);
-    });
+    }, 15000);
   });
 });

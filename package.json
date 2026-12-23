@@ -5,6 +5,7 @@
   "description": "OrbitDesk — Personal Productivity & Knowledge Management Platform (MERN)",
   "type": "module",
   "scripts": {
+    "dev": "node dev.mjs",
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",
     "build": "npm --prefix client run build",

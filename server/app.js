@@ -11,6 +11,7 @@ import noteRoutes from './routes/noteRoutes.js';
 import focusRoutes from './routes/focusRoutes.js';
 import analyticsRoutes from './routes/analyticsRoutes.js';
 import userRoutes from './routes/userRoutes.js';
+import reminderRoutes from './routes/reminderRoutes.js';
 
 const app = express();
 
@@ -22,17 +23,18 @@ app.use(
   })
 );
 
-const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
-  .split(',')
-  .map((o) => o.trim().replace(/\/+$/, ''))
-  .filter(Boolean);
+const getAllowedOrigins = () =>
+  (process.env.CLIENT_URL || 'http://localhost:5173,http://127.0.0.1:5173')
+    .split(',')
+    .map((o) => o.trim().replace(/\/+$/, ''))
+    .filter(Boolean);
 
 app.use(
   cors({
     origin(origin, callback) {
       if (!origin) return callback(null, true);
       const normalized = origin.replace(/\/+$/, '');
-      if (allowedOrigins.includes(normalized)) {
+      if (getAllowedOrigins().includes(normalized)) {
         return callback(null, true);
       }
       return callback(new Error(`Origin ${origin} not allowed by CORS`));
@@ -65,6 +67,7 @@ app.use('/api/notes', noteRoutes);
 app.use('/api/focus', focusRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/reminders', reminderRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

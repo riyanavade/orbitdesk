@@ -1,6 +1,7 @@
 import { body, param } from 'express-validator';
 import { TASK_PRIORITIES, TASK_STATUSES } from '../models/Task.js';
 import { SESSION_TYPES } from '../models/FocusSession.js';
+import { REMINDER_REPEATS, REMINDER_SOUNDS } from '../models/Reminder.js';
 
 export const mongoIdParam = (name = 'id') =>
   param(name).isMongoId().withMessage(`Invalid ${name} format`);
@@ -267,4 +268,75 @@ export const changePasswordValidator = [
       }
       return true;
     }),
+];
+
+export const createReminderValidator = [
+  body('title')
+    .trim()
+    .notEmpty()
+    .withMessage('Reminder title is required')
+    .isLength({ max: 160 })
+    .withMessage('Reminder title cannot exceed 160 characters'),
+  body('message')
+    .optional()
+    .isString()
+    .isLength({ max: 500 })
+    .withMessage('Message cannot exceed 500 characters'),
+  body('remindAt')
+    .notEmpty()
+    .withMessage('Reminder date and time is required')
+    .isISO8601()
+    .withMessage('Reminder date and time must be a valid ISO date'),
+  body('repeat')
+    .optional()
+    .isIn(REMINDER_REPEATS)
+    .withMessage(`Repeat must be one of: ${REMINDER_REPEATS.join(', ')}`),
+  body('sound')
+    .optional()
+    .isIn(REMINDER_SOUNDS)
+    .withMessage(`Sound must be one of: ${REMINDER_SOUNDS.join(', ')}`),
+  body('taskId')
+    .optional({ nullable: true, checkFalsy: true })
+    .isMongoId()
+    .withMessage('Invalid taskId format'),
+];
+
+export const updateReminderValidator = [
+  mongoIdParam('id'),
+  body('title')
+    .optional()
+    .trim()
+    .notEmpty()
+    .withMessage('Reminder title cannot be empty')
+    .isLength({ max: 160 })
+    .withMessage('Reminder title cannot exceed 160 characters'),
+  body('message')
+    .optional()
+    .isString()
+    .isLength({ max: 500 })
+    .withMessage('Message cannot exceed 500 characters'),
+  body('remindAt')
+    .optional()
+    .isISO8601()
+    .withMessage('Reminder date and time must be a valid ISO date'),
+  body('repeat')
+    .optional()
+    .isIn(REMINDER_REPEATS)
+    .withMessage(`Repeat must be one of: ${REMINDER_REPEATS.join(', ')}`),
+  body('sound')
+    .optional()
+    .isIn(REMINDER_SOUNDS)
+    .withMessage(`Sound must be one of: ${REMINDER_SOUNDS.join(', ')}`),
+  body('taskId')
+    .optional({ nullable: true, checkFalsy: true })
+    .isMongoId()
+    .withMessage('Invalid taskId format'),
+];
+
+export const snoozeReminderValidator = [
+  mongoIdParam('id'),
+  body('minutes')
+    .optional()
+    .isInt({ min: 1, max: 1440 })
+    .withMessage('Snooze minutes must be between 1 and 1440'),
 ];

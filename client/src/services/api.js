@@ -15,6 +15,13 @@ export const getApiErrorMessage = (error, fallback = 'Something went wrong. Plea
   if (error?.response?.data?.message) return error.response.data.message;
   if (error?.code === 'ECONNABORTED') return 'Request timed out. Please check your connection.';
   if (error?.message === 'Network Error') return 'Unable to reach the server. Please verify the API is running.';
+  if (
+    error?.response &&
+    [500, 502, 503, 504].includes(error.response.status) &&
+    typeof error.response.data !== 'object'
+  ) {
+    return 'Unable to reach the backend API on port 5000. Please start the server with: npm run dev:server';
+  }
   return fallback;
 };
 
