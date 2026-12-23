@@ -1,0 +1,17 @@
+{
+  "name": "orbitdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OrbitDesk — Personal Productivity & Knowledge Management Platform (MERN)",
+  "type": "module",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "test:server": "npm --prefix server run test",
+    "test:client": "npm --prefix client run test",
+    "test": "npm --prefix server run test && npm --prefix client run test",
+    "lint:client": "npm --prefix client run lint"
+  }
+}
